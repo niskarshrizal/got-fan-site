@@ -1,0 +1,163 @@
+/* Root Variables */
+:root {
+    --space: 1rem;
+    --color-bg: #1a1a1a; /* dark background */
+    --color-surface: #2c2c2c; /* card surfaces */
+    --color-primary: #0f0f0f; /* header/footer background */
+    --color-accent: #bfa057; /* gold accent for headings & links */
+    --color-accent-hover: #d4b878;
+    --color-text: #f5f5f0; /* off-white text */
+    --color-muted: #aaa; 
+    --radius: 8px;
+    --font-base: "Georgia", "Times New Roman", serif;
+    --font-heading: "Cinzel", "Georgia", serif; /* medieval-style font */
+}
+
+/* Base Styles */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: var(--font-base);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+.container {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: var(--space);
+}
+
+/* Header & Navigation */
+.site-header {
+    background: var(--color-primary);
+    color: var(--color-text);
+    padding: var(--space);
+    text-align: center;
+    border-bottom: 2px solid var(--color-accent);
+}
+.site-title { 
+    margin: 0; 
+    font-size: clamp(2rem, 6vw, 3rem); 
+    font-family: var(--font-heading);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    text-shadow: 1px 1px 2px black;
+}
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--space);
+    padding: var(--space) 0 0 0;
+    flex-wrap: wrap;
+}
+.main-nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+    transition: all 0.3s;
+    font-weight: 600;
+}
+.main-nav a:hover { 
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border-color: var(--color-accent-hover);
+}
+
+/* Hero Section */
+.hero { text-align: center; margin: var(--space) 0; }
+.hero-img { 
+    width: 100%; 
+    border-radius: var(--radius); 
+    border: 2px solid var(--color-accent);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+}
+.hero h2 {
+    font-family: var(--font-heading);
+    color: var(--color-accent);
+    margin-top: 1rem;
+    text-shadow: 1px 1px 3px black;
+}
+
+/* Grid Layout */
+.cards-grid {
+    display: grid;
+    gap: var(--space);
+    grid-template-columns: 1fr;
+    margin-top: var(--space);
+}
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: var(--space);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+.card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+}
+.card img { 
+    width: 100%; 
+    border-radius: var(--radius);
+    border: 1px solid var(--color-accent);
+}
+
+/* Card Headings */
+.card h3 {
+    font-family: var(--font-heading);
+    color: var(--color-accent);
+    margin-top: 0.5rem;
+}
+
+/* Card Text */
+.card p {
+    color: var(--color-text);
+    font-size: 0.95rem;
+}
+
+/* Contact Form */
+form { display: grid; gap: var(--space); max-width: 500px; margin: 0 auto; }
+label { font-weight: 600; }
+input, textarea { 
+    padding: 0.5rem; 
+    border-radius: var(--radius); 
+    border: 1px solid var(--color-accent); 
+    width: 100%; 
+    background: #1f1f1f;
+    color: var(--color-text);
+}
+input:focus, textarea:focus { outline: 2px solid var(--color-accent-hover); }
+button {
+    padding: 0.75rem;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+button:hover { background: var(--color-accent-hover); }
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: var(--space);
+    background: var(--color-primary);
+    color: var(--color-text);
+    margin-top: var(--space);
+    border-top: 2px solid var(--color-accent);
+}
+
+/* Media Queries */
+@media (min-width: 600px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
